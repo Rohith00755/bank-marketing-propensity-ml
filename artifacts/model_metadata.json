@@ -1,0 +1,41 @@
+{
+  "champion_model": "hist_gradient_boosting",
+  "decision_threshold": 0.19296001054146106,
+  "model_size_mb": 0.184,
+  "raw_features": [
+    "age",
+    "balance",
+    "day",
+    "campaign",
+    "pdays",
+    "previous",
+    "job",
+    "marital",
+    "education",
+    "default",
+    "housing",
+    "loan",
+    "contact",
+    "month",
+    "poutcome"
+  ],
+  "reference_profile": {
+    "age": 39.0,
+    "balance": 449.0,
+    "day": 16.0,
+    "campaign": 2.0,
+    "pdays": -1.0,
+    "previous": 0.0,
+    "job": "blue-collar",
+    "marital": "married",
+    "education": "secondary",
+    "default": "no",
+    "housing": "yes",
+    "loan": "no",
+    "contact": "cellular",
+    "month": "may",
+    "poutcome": "unknown"
+  },
+  "dataset_sha256": "d1513ec63b385506f7cfce9f2c5caa9fe99e7ba4e8c3fa264b3aaf0f849ed32d",
+  "random_seed": 42
+}

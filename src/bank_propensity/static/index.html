@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bank Term-Deposit Propensity ML Demo</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --panel: #131c31;
+      --panel-2: #1a2540;
+      --border: #2a395e;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container { max-width: 1180px; margin: 0 auto; padding: 28px 20px 48px; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 18px;
+      margin-bottom: 24px;
+    }
+    h1 { margin: 0; font-size: 1.7rem; letter-spacing: -0.02em; }
+    .subtitle { color: var(--muted); margin-top: 6px; font-size: 0.95rem; }
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 20px;
+    }
+    @media (max-width: 920px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .card h2 { margin: 0 0 14px; font-size: 1.1rem; }
+    .presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    button:hover { border-color: var(--accent); }
+    button.primary {
+      background: var(--accent);
+      color: #081226;
+      border-color: var(--accent);
+      width: 100%;
+      padding: 11px;
+      font-size: 0.95rem;
+      margin-top: 10px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 640px) { .form-grid { grid-template-columns: repeat(2, 1fr); } }
+    label { display: flex; flex-direction: column; gap: 4px; font-size: 0.8rem; color: var(--muted); }
+    input, select {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 7px 9px;
+      font-size: 0.88rem;
+    }
+    .score-box {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .score-top { display: flex; justify-content: space-between; align-items: baseline; }
+    .prob { font-size: 2.3rem; font-weight: 700; letter-spacing: -0.03em; }
+    .tier-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .tier-High { background: rgba(34,197,94,0.18); color: var(--green); }
+    .tier-Medium { background: rgba(245,158,11,0.18); color: var(--amber); }
+    .tier-Low { background: rgba(239,68,68,0.16); color: var(--red); }
+    .bar-track {
+      height: 10px;
+      background: var(--bg);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 10px 0;
+      position: relative;
+    }
+    .bar-fill { height: 100%; background: var(--accent); transition: width 0.25s ease; }
+    .driver-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 0;
+      border-bottom: 1px solid rgba(42, 57, 94, 0.5);
+      font-size: 0.86rem;
+    }
+    .driver-pos { color: var(--green); font-weight: 600; }
+    .driver-neg { color: var(--red); font-weight: 600; }
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+    }
+    @media (max-width: 760px) { .metrics-strip { grid-template-columns: repeat(2, 1fr); } }
+    .kpi {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .kpi .label { font-size: 0.78rem; color: var(--muted); }
+    .kpi .val { font-size: 1.25rem; font-weight: 700; margin-top: 2px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; margin-top: 10px; }
+    th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Bank Term-Deposit Propensity Scorer</h1>
+        <div class="subtitle">
+          Pre-call ML scoring trained on UCI Bank Marketing (<code>bank-full.csv</code>) with leaky call <code>duration</code> removed.
+        </div>
+      </div>
+      <div class="badge" id="model-badge">Loading model metadata...</div>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Client & Campaign Profile</h2>
+        <div class="presets">
+          <button type="button" onclick="applyPreset('high')">Preset: High Propensity</button>
+          <button type="button" onclick="applyPreset('medium')">Preset: Borderline / Medium</button>
+          <button type="button" onclick="applyPreset('low')">Preset: Low Propensity</button>
+        </div>
+        <form id="predict-form">
+          <div class="form-grid" id="form-fields"></div>
+          <button type="submit" class="primary">Score Subscription Propensity</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Prediction & Local Drivers</h2>
+        <div class="score-box">
+          <div class="score-top">
+            <div class="prob" id="prob-val">--%</div>
+            <span class="tier-pill" id="tier-pill">--</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" id="prob-bar" style="width: 0%;"></div></div>
+          <div id="decision-text" class="subtitle">Submit a profile to run real-time model inference.</div>
+        </div>
+        <h3 style="margin: 0 0 8px; font-size: 0.95rem;">Top Local Probability Drivers vs. Training Baseline</h3>
+        <div id="drivers-list"></div>
+      </div>
+    </div>
+
+    <div class="metrics-strip" id="metrics-strip"></div>
+
+    <div class="card" style="margin-top: 20px;">
+      <h2>Sample Held-Out Test Predictions</h2>
+      <div style="overflow-x: auto;">
+        <table id="samples-table">
+          <thead>
+            <tr>
+              <th>Age</th><th>Job</th><th>Balance</th><th>Housing</th><th>Contact</th>
+              <th>Month</th><th>Prev Outcome</th><th>Pred Prob</th><th>Pred</th><th>True</th><th>Tier</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PRESETS = {
+      high: {
+        age: 62, job: "retired", marital: "married", education: "tertiary",
+        default: "no", balance: 4850, housing: "no", loan: "no",
+        contact: "cellular", day: 14, month: "oct", campaign: 1, pdays: 92, previous: 2, poutcome: "success"
+      },
+      medium: {
+        age: 52, job: "self-employed", marital: "married", education: "tertiary",
+        default: "no", balance: 4012, housing: "no", loan: "no",
+        contact: "cellular", day: 31, month: "aug", campaign: 3, pdays: 92, previous: 5, poutcome: "other"
+      },
+      low: {
+        age: 41, job: "blue-collar", marital: "married", education: "primary",
+        default: "no", balance: -180, housing: "yes", loan: "yes",
+        contact: "unknown", day: 28, month: "may", campaign: 6, pdays: -1, previous: 0, poutcome: "unknown"
+      }
+    };
+
+    const NUMERIC_FIELDS = [
+      { name: "age", min: 18, max: 95, step: 1 },
+      { name: "balance", min: -10000, max: 200000, step: 50 },
+      { name: "day", min: 1, max: 31, step: 1 },
+      { name: "campaign", min: 1, max: 60, step: 1 },
+      { name: "pdays", min: -1, max: 900, step: 1 },
+      { name: "previous", min: 0, max: 100, step: 1 }
+    ];
+
+    let allowedCategories = {};
+
+    function renderForm(defaults) {
+      const container = document.getElementById("form-fields");
+      container.innerHTML = "";
+      for (const f of NUMERIC_FIELDS) {
+        const lbl = document.createElement("label");
+        lbl.textContent = f.name;
+        const inp = document.createElement("input");
+        inp.type = "number";
+        inp.name = f.name;
+        inp.min = f.min;
+        inp.max = f.max;
+        inp.step = f.step;
+        inp.value = defaults[f.name];
+        lbl.appendChild(inp);
+        container.appendChild(lbl);
+      }
+      for (const [col, opts] of Object.entries(allowedCategories)) {
+        const lbl = document.createElement("label");
+        lbl.textContent = col;
+        const sel = document.createElement("select");
+        sel.name = col;
+        for (const opt of opts) {
+          const o = document.createElement("option");
+          o.value = opt;
+          o.textContent = opt;
+          if (defaults[col] === opt) o.selected = true;
+          sel.appendChild(o);
+        }
+        lbl.appendChild(sel);
+        container.appendChild(lbl);
+      }
+    }
+
+    function applyPreset(key) {
+      const p = PRESETS[key];
+      const form = document.getElementById("predict-form");
+      for (const [k, v] of Object.entries(p)) {
+        if (form.elements[k]) form.elements[k].value = v;
+      }
+      runPredict();
+    }
+
+    async function runPredict(evt) {
+      if (evt) evt.preventDefault();
+      const form = document.getElementById("predict-form");
+      const payload = {};
+      for (const el of form.elements) {
+        if (!el.name) continue;
+        payload[el.name] = el.type === "number" ? Number(el.value) : el.value;
+      }
+      const res = await fetch("/api/predict", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      document.getElementById("prob-val").textContent = `${(data.probability * 100).toFixed(1)}%`;
+      const pill = document.getElementById("tier-pill");
+      pill.textContent = `${data.propensity_tier} Propensity`;
+      pill.className = `tier-pill tier-${data.propensity_tier}`;
+      document.getElementById("prob-bar").style.width = `${Math.min(100, data.probability * 100).toFixed(1)}%`;
+      document.getElementById("decision-text").textContent =
+        `Decision (${data.predicted_subscribe ? "TARGET" : "SKIP"} @ threshold ${(data.threshold * 100).toFixed(1)}%): ${data.recommended_action}`;
+
+      const drvBox = document.getElementById("drivers-list");
+      drvBox.innerHTML = "";
+      for (const d of data.top_drivers) {
+        const row = document.createElement("div");
+        row.className = "driver-row";
+        const sign = d.probability_delta >= 0 ? "+" : "";
+        const cls = d.probability_delta >= 0 ? "driver-pos" : "driver-neg";
+        row.innerHTML = `<span><code>${d.feature}=${d.value}</code> <span style="color:var(--muted)">(vs ${d.baseline})</span></span><span class="${cls}">${sign}${(d.probability_delta * 100).toFixed(2)} pp</span>`;
+        drvBox.appendChild(row);
+      }
+    }
+
+    async function init() {
+      const res = await fetch("/api/model-info");
+      const info = await res.json();
+      allowedCategories = info.allowed_categories;
+      const champ = info.metadata.champion_model;
+      document.getElementById("model-badge").textContent =
+        `Champion: ${champ} | Threshold: ${(info.metadata.decision_threshold * 100).toFixed(1)}%`;
+
+      const tm = info.evaluation.test_metrics || {};
+      const strip = document.getElementById("metrics-strip");
+      const kpis = [
+        ["Test ROC-AUC", (tm.roc_auc || 0).toFixed(4)],
+        ["Test PR-AUC", (tm.pr_auc || 0).toFixed(4)],
+        ["Test F1", (tm.f1 || 0).toFixed(4)],
+        ["Top-Decile Lift", `${(tm.top_decile_lift || 0).toFixed(2)}x`]
+      ];
+      strip.innerHTML = kpis.map(([l, v]) => `<div class="kpi"><div class="label">${l}</div><div class="val">${v}</div></div>`).join("");
+
+      const tbody = document.querySelector("#samples-table tbody");
+      tbody.innerHTML = (info.sample_predictions || []).map(r => `
+        <tr>
+          <td>${r.age}</td><td>${r.job}</td><td>${r.balance}</td><td>${r.housing}</td>
+          <td>${r.contact}</td><td>${r.month}</td><td>${r.poutcome}</td>
+          <td>${(r.prob_subscribe * 100).toFixed(1)}%</td>
+          <td>${r.predicted_subscribe ? "yes" : "no"}</td>
+          <td>${r.y_true === 1 ? "yes" : "no"}</td>
+          <td>${r.propensity_tier}</td>
+        </tr>
+      `).join("");
+
+      renderForm(PRESETS.high);
+      document.getElementById("predict-form").addEventListener("submit", runPredict);
+      await runPredict();
+    }
+
+    init();
+  </script>
+</body>
+</html>

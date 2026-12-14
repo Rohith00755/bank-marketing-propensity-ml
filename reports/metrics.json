@@ -1,0 +1,651 @@
+{
+  "config": {
+    "random_seed": 42,
+    "test_size": 0.15,
+    "val_size": 0.15,
+    "cv_folds": 5,
+    "bootstrap_iterations": 1000,
+    "drop_leaky_duration": true,
+    "deduplicate_exact_rows": true
+  },
+  "dataset_manifest": {
+    "source_url": "https://archive.ics.uci.edu/static/public/222/bank+marketing.zip",
+    "csv_path": "C:\\Users\\richr\\.gemini\\antigravity\\scratch\\bank-marketing-propensity-ml\\data\\raw\\bank-full.csv",
+    "csv_bytes": 4610348,
+    "csv_sha256": "d1513ec63b385506f7cfce9f2c5caa9fe99e7ba4e8c3fa264b3aaf0f849ed32d",
+    "zip_sha256": "e0bf5f5de5b846e2f18e9d90606637267d46dfa260e0f17bb12e605db5efbeb4"
+  },
+  "dataset_audit": {
+    "raw_rows": 45211,
+    "raw_columns": 17,
+    "null_value_counts": {
+      "age": 0,
+      "job": 0,
+      "marital": 0,
+      "education": 0,
+      "default": 0,
+      "balance": 0,
+      "housing": 0,
+      "loan": 0,
+      "contact": 0,
+      "day": 0,
+      "month": 0,
+      "duration": 0,
+      "campaign": 0,
+      "pdays": 0,
+      "previous": 0,
+      "poutcome": 0,
+      "y": 0
+    },
+    "unknown_category_counts": {
+      "job": 288,
+      "marital": 0,
+      "education": 1857,
+      "default": 0,
+      "housing": 0,
+      "loan": 0,
+      "contact": 13020,
+      "month": 0,
+      "poutcome": 36959
+    },
+    "pdays_never_contacted_count": 36954,
+    "negative_balance_count": 3766,
+    "raw_exact_duplicate_rows": 0,
+    "post_leakage_exact_duplicate_rows": 16,
+    "modeling_rows": 45195,
+    "modeling_features": 15,
+    "positive_count": 5289,
+    "positive_rate": 0.1170262197145702,
+    "dropped_columns": [
+      "duration"
+    ],
+    "unexpected_categories": {}
+  },
+  "splits": {
+    "train_rows": 31635,
+    "train_positive_rate": 0.117,
+    "val_rows": 6780,
+    "val_positive_rate": 0.1171,
+    "test_rows": 6780,
+    "test_positive_rate": 0.117
+  },
+  "champion_model": "hist_gradient_boosting",
+  "models": {
+    "dummy_prior": {
+      "rationale": "Naive stratified prior-rate baseline predicting training base rate.",
+      "cv_metrics": {
+        "roc_auc_mean": 0.5,
+        "roc_auc_std": 0.0,
+        "pr_auc_mean": 0.117,
+        "pr_auc_std": 0.0001
+      },
+      "train_metrics": {
+        "roc_auc": 0.5,
+        "pr_auc": 0.11702228544333808,
+        "brier_score": 0.10332807015295596,
+        "log_loss": 0.3609498163260259,
+        "accuracy": 0.882977714556662,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "threshold": 0.5,
+        "top_decile_lift": 0.9317814165438985,
+        "expected_net_value_per_1k": 0.0,
+        "tn": 27933,
+        "fp": 0,
+        "fn": 3702,
+        "tp": 0
+      },
+      "val_metrics": {
+        "roc_auc": 0.5,
+        "pr_auc": 0.11710914454277287,
+        "brier_score": 0.10339460035173595,
+        "log_loss": 0.3611253529697755,
+        "accuracy": 0.8828908554572271,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "threshold": 0.5,
+        "top_decile_lift": 0.9823677581863979,
+        "expected_net_value_per_1k": 0.0,
+        "tn": 5986,
+        "fp": 0,
+        "fn": 794,
+        "tp": 0
+      },
+      "test_metrics": {
+        "roc_auc": 0.5,
+        "pr_auc": 0.11696165191740412,
+        "brier_score": 0.10328162757458059,
+        "log_loss": 0.3608272798766452,
+        "accuracy": 0.8830383480825958,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "threshold": 0.5,
+        "top_decile_lift": 0.832282471626734,
+        "expected_net_value_per_1k": 0.0,
+        "tn": 5987,
+        "fp": 0,
+        "fn": 793,
+        "tp": 0
+      },
+      "generalization_gap_roc_auc": 0.0,
+      "generalization_gap_pr_auc": -0.0001,
+      "operational_profile": {
+        "model_size_mb": 0.0027,
+        "batch_latency_ms_per_1k": 150.596,
+        "single_row_latency_ms": 51.644,
+        "train_time_s": 0.748
+      }
+    },
+    "logistic_regression": {
+      "rationale": "L2-regularized linear baseline on standardized + one-hot features.",
+      "cv_metrics": {
+        "roc_auc_mean": 0.7706,
+        "roc_auc_std": 0.0056,
+        "pr_auc_mean": 0.4144,
+        "pr_auc_std": 0.0103
+      },
+      "train_metrics": {
+        "roc_auc": 0.7738566581998141,
+        "pr_auc": 0.41819740573215425,
+        "brier_score": 0.08502221719874466,
+        "log_loss": 0.29777920919998657,
+        "accuracy": 0.8706179864074601,
+        "precision": 0.4483487450462351,
+        "recall": 0.4584008643976229,
+        "f1": 0.4533190864164552,
+        "threshold": 0.19634303179681986,
+        "top_decile_lift": 4.197067597997734,
+        "expected_net_value_per_1k": 363.14208945787897,
+        "tn": 25845,
+        "fp": 2088,
+        "fn": 2005,
+        "tp": 1697
+      },
+      "val_metrics": {
+        "roc_auc": 0.7673785011374147,
+        "pr_auc": 0.4116934531619112,
+        "brier_score": 0.08568981204856853,
+        "log_loss": 0.30060412807284115,
+        "accuracy": 0.8705014749262537,
+        "precision": 0.4468354430379747,
+        "recall": 0.4445843828715365,
+        "f1": 0.4457070707070707,
+        "threshold": 0.19634303179681986,
+        "top_decile_lift": 4.06801007556675,
+        "expected_net_value_per_1k": 352.06489675516224,
+        "tn": 5549,
+        "fp": 437,
+        "fn": 441,
+        "tp": 353
+      },
+      "test_metrics": {
+        "roc_auc": 0.7626231361729312,
+        "pr_auc": 0.37923176463100156,
+        "brier_score": 0.08759757587676846,
+        "log_loss": 0.30539299208478843,
+        "accuracy": 0.8662241887905605,
+        "precision": 0.4276649746192893,
+        "recall": 0.424968474148802,
+        "f1": 0.4263124604680582,
+        "threshold": 0.19634303179681986,
+        "top_decile_lift": 4.010088272383355,
+        "expected_net_value_per_1k": 331.12094395280235,
+        "tn": 5536,
+        "fp": 451,
+        "fn": 456,
+        "tp": 337
+      },
+      "generalization_gap_roc_auc": 0.0065,
+      "generalization_gap_pr_auc": 0.0065,
+      "operational_profile": {
+        "model_size_mb": 0.0033,
+        "batch_latency_ms_per_1k": 84.864,
+        "single_row_latency_ms": 23.494,
+        "train_time_s": 1.453
+      }
+    },
+    "random_forest": {
+      "rationale": "Depth- and leaf-regularized bagged decision tree ensemble.",
+      "cv_metrics": {
+        "roc_auc_mean": 0.8013,
+        "roc_auc_std": 0.0061,
+        "pr_auc_mean": 0.455,
+        "pr_auc_std": 0.0119
+      },
+      "train_metrics": {
+        "roc_auc": 0.9014428830366898,
+        "pr_auc": 0.6398224989539911,
+        "brier_score": 0.06894326826025324,
+        "log_loss": 0.24045065343495217,
+        "accuracy": 0.8901533112059428,
+        "precision": 0.5278664375153449,
+        "recall": 0.5807671528903295,
+        "f1": 0.5530546623794212,
+        "threshold": 0.2340613176345701,
+        "top_decile_lift": 5.369221611852956,
+        "expected_net_value_per_1k": 482.9144934408092,
+        "tn": 26010,
+        "fp": 1923,
+        "fn": 1552,
+        "tp": 2150
+      },
+      "val_metrics": {
+        "roc_auc": 0.7980617662875845,
+        "pr_auc": 0.4457533493646096,
+        "brier_score": 0.08192149214825926,
+        "log_loss": 0.2860083335266274,
+        "accuracy": 0.8740412979351032,
+        "precision": 0.46598639455782315,
+        "recall": 0.517632241813602,
+        "f1": 0.4904534606205251,
+        "threshold": 0.2340613176345701,
+        "top_decile_lift": 4.2191435768261965,
+        "expected_net_value_per_1k": 415.4867256637168,
+        "tn": 5515,
+        "fp": 471,
+        "fn": 383,
+        "tp": 411
+      },
+      "test_metrics": {
+        "roc_auc": 0.8024157427263064,
+        "pr_auc": 0.43007653356858583,
+        "brier_score": 0.08298198750809901,
+        "log_loss": 0.2871126720446643,
+        "accuracy": 0.8734513274336283,
+        "precision": 0.4629418472063854,
+        "recall": 0.5119798234552333,
+        "f1": 0.48622754491017967,
+        "threshold": 0.2340613176345701,
+        "top_decile_lift": 4.199243379571248,
+        "expected_net_value_per_1k": 409.58702064896755,
+        "tn": 5516,
+        "fp": 471,
+        "fn": 387,
+        "tp": 406
+      },
+      "generalization_gap_roc_auc": 0.1034,
+      "generalization_gap_pr_auc": 0.1941,
+      "operational_profile": {
+        "model_size_mb": 5.397,
+        "batch_latency_ms_per_1k": 155.342,
+        "single_row_latency_ms": 111.383,
+        "train_time_s": 3.666
+      }
+    },
+    "hist_gradient_boosting": {
+      "rationale": "L2-regularized histogram gradient boosted trees with early stopping.",
+      "cv_metrics": {
+        "roc_auc_mean": 0.8017,
+        "roc_auc_std": 0.0028,
+        "pr_auc_mean": 0.4574,
+        "pr_auc_std": 0.0129
+      },
+      "train_metrics": {
+        "roc_auc": 0.8547227686501445,
+        "pr_auc": 0.5590536449160278,
+        "brier_score": 0.0735244523322805,
+        "log_loss": 0.257566379171976,
+        "accuracy": 0.8787735103524578,
+        "precision": 0.4850595371826556,
+        "recall": 0.5831982712047542,
+        "f1": 0.5296209984054949,
+        "threshold": 0.19296001054146106,
+        "top_decile_lift": 4.872271523029545,
+        "expected_net_value_per_1k": 473.52615773668407,
+        "tn": 25641,
+        "fp": 2292,
+        "fn": 1543,
+        "tp": 2159
+      },
+      "val_metrics": {
+        "roc_auc": 0.7946170156898422,
+        "pr_auc": 0.4451346359935902,
+        "brier_score": 0.0816757220805868,
+        "log_loss": 0.2857104142772924,
+        "accuracy": 0.8713864306784661,
+        "precision": 0.4581545064377682,
+        "recall": 0.5377833753148614,
+        "f1": 0.4947856315179606,
+        "threshold": 0.19296001054146106,
+        "top_decile_lift": 4.2947103274559195,
+        "expected_net_value_per_1k": 429.35103244837757,
+        "tn": 5481,
+        "fp": 505,
+        "fn": 367,
+        "tp": 427
+      },
+      "test_metrics": {
+        "roc_auc": 0.8036513960154525,
+        "pr_auc": 0.4398097936814176,
+        "brier_score": 0.08249778106269158,
+        "log_loss": 0.28584300361770226,
+        "accuracy": 0.8696165191740413,
+        "precision": 0.4504896626768226,
+        "recall": 0.5220680958385876,
+        "f1": 0.48364485981308414,
+        "threshold": 0.19296001054146106,
+        "top_decile_lift": 4.274905422446406,
+        "expected_net_value_per_1k": 414.01179941002954,
+        "tn": 5482,
+        "fp": 505,
+        "fn": 379,
+        "tp": 414
+      },
+      "generalization_gap_roc_auc": 0.0601,
+      "generalization_gap_pr_auc": 0.1139,
+      "operational_profile": {
+        "model_size_mb": 0.184,
+        "batch_latency_ms_per_1k": 27.847,
+        "single_row_latency_ms": 19.546,
+        "train_time_s": 0.954
+      }
+    }
+  },
+  "champion_bootstrap_ci95": {
+    "roc_auc": {
+      "mean": 0.8035530083810627,
+      "ci95_low": 0.7853077070234892,
+      "ci95_high": 0.8208744274093485
+    },
+    "pr_auc": {
+      "mean": 0.4397478234648994,
+      "ci95_low": 0.40271002848103243,
+      "ci95_high": 0.4759546297578534
+    },
+    "f1": {
+      "mean": 0.48258077138633304,
+      "ci95_low": 0.45359593873274534,
+      "ci95_high": 0.5132974485914062
+    },
+    "brier_score": {
+      "mean": 0.08252916556770566,
+      "ci95_low": 0.07771500516427185,
+      "ci95_high": 0.08762837206222389
+    },
+    "top_decile_lift": {
+      "mean": 4.270383774556667,
+      "ci95_low": 3.985617006855472,
+      "ci95_high": 4.5775355525991985
+    }
+  },
+  "permutation_importance": [
+    {
+      "feature": "poutcome",
+      "pr_auc_drop_mean": 0.1253,
+      "pr_auc_drop_std": 0.00554
+    },
+    {
+      "feature": "month",
+      "pr_auc_drop_mean": 0.11436,
+      "pr_auc_drop_std": 0.00598
+    },
+    {
+      "feature": "contact",
+      "pr_auc_drop_mean": 0.07202,
+      "pr_auc_drop_std": 0.00545
+    },
+    {
+      "feature": "day",
+      "pr_auc_drop_mean": 0.05902,
+      "pr_auc_drop_std": 0.00533
+    },
+    {
+      "feature": "pdays",
+      "pr_auc_drop_mean": 0.02779,
+      "pr_auc_drop_std": 0.00264
+    },
+    {
+      "feature": "housing",
+      "pr_auc_drop_mean": 0.01452,
+      "pr_auc_drop_std": 0.00438
+    },
+    {
+      "feature": "age",
+      "pr_auc_drop_mean": 0.01155,
+      "pr_auc_drop_std": 0.00205
+    },
+    {
+      "feature": "balance",
+      "pr_auc_drop_mean": 0.00878,
+      "pr_auc_drop_std": 0.00258
+    },
+    {
+      "feature": "campaign",
+      "pr_auc_drop_mean": 0.00756,
+      "pr_auc_drop_std": 0.00242
+    },
+    {
+      "feature": "previous",
+      "pr_auc_drop_mean": 0.00517,
+      "pr_auc_drop_std": 0.00213
+    },
+    {
+      "feature": "loan",
+      "pr_auc_drop_mean": 0.00297,
+      "pr_auc_drop_std": 0.00117
+    },
+    {
+      "feature": "marital",
+      "pr_auc_drop_mean": 0.00226,
+      "pr_auc_drop_std": 0.00065
+    },
+    {
+      "feature": "education",
+      "pr_auc_drop_mean": 0.00087,
+      "pr_auc_drop_std": 0.00178
+    },
+    {
+      "feature": "default",
+      "pr_auc_drop_mean": 5e-05,
+      "pr_auc_drop_std": 4e-05
+    },
+    {
+      "feature": "job",
+      "pr_auc_drop_mean": -0.00022,
+      "pr_auc_drop_std": 0.00093
+    }
+  ],
+  "slice_analysis": [
+    {
+      "slice_feature": "age_group",
+      "slice_value": "30-45",
+      "count": 3792,
+      "positive_rate": 0.0999,
+      "roc_auc": 0.7852,
+      "pr_auc": 0.4128,
+      "f1": 0.442,
+      "precision": 0.4576,
+      "recall": 0.4274
+    },
+    {
+      "slice_feature": "age_group",
+      "slice_value": "46-60",
+      "count": 2028,
+      "positive_rate": 0.0996,
+      "roc_auc": 0.7996,
+      "pr_auc": 0.4127,
+      "f1": 0.4899,
+      "precision": 0.5,
+      "recall": 0.4802
+    },
+    {
+      "slice_feature": "age_group",
+      "slice_value": "<30",
+      "count": 780,
+      "positive_rate": 0.1744,
+      "roc_auc": 0.778,
+      "pr_auc": 0.4542,
+      "f1": 0.4812,
+      "precision": 0.3971,
+      "recall": 0.6103
+    },
+    {
+      "slice_feature": "age_group",
+      "slice_value": ">60",
+      "count": 180,
+      "positive_rate": 0.4222,
+      "roc_auc": 0.6612,
+      "pr_auc": 0.6127,
+      "f1": 0.605,
+      "precision": 0.4444,
+      "recall": 0.9474
+    },
+    {
+      "slice_feature": "contact",
+      "slice_value": "cellular",
+      "count": 4377,
+      "positive_rate": 0.1519,
+      "roc_auc": 0.7818,
+      "pr_auc": 0.4585,
+      "f1": 0.4933,
+      "precision": 0.4469,
+      "recall": 0.5504
+    },
+    {
+      "slice_feature": "contact",
+      "slice_value": "telephone",
+      "count": 433,
+      "positive_rate": 0.1247,
+      "roc_auc": 0.9019,
+      "pr_auc": 0.5781,
+      "f1": 0.5778,
+      "precision": 0.4815,
+      "recall": 0.7222
+    },
+    {
+      "slice_feature": "contact",
+      "slice_value": "unknown",
+      "count": 1970,
+      "positive_rate": 0.0376,
+      "roc_auc": 0.6084,
+      "pr_auc": 0.1387,
+      "f1": 0.1935,
+      "precision": 0.4737,
+      "recall": 0.1216
+    },
+    {
+      "slice_feature": "poutcome",
+      "slice_value": "failure",
+      "count": 755,
+      "positive_rate": 0.143,
+      "roc_auc": 0.7703,
+      "pr_auc": 0.3812,
+      "f1": 0.4577,
+      "precision": 0.3693,
+      "recall": 0.6019
+    },
+    {
+      "slice_feature": "poutcome",
+      "slice_value": "other",
+      "count": 272,
+      "positive_rate": 0.1691,
+      "roc_auc": 0.7577,
+      "pr_auc": 0.4052,
+      "f1": 0.5091,
+      "precision": 0.4375,
+      "recall": 0.6087
+    },
+    {
+      "slice_feature": "poutcome",
+      "slice_value": "success",
+      "count": 221,
+      "positive_rate": 0.6154,
+      "roc_auc": 0.6695,
+      "pr_auc": 0.7395,
+      "f1": 0.7619,
+      "precision": 0.6154,
+      "recall": 1.0
+    },
+    {
+      "slice_feature": "poutcome",
+      "slice_value": "unknown",
+      "count": 5532,
+      "positive_rate": 0.0909,
+      "roc_auc": 0.7712,
+      "pr_auc": 0.31,
+      "f1": 0.385,
+      "precision": 0.4039,
+      "recall": 0.3678
+    },
+    {
+      "slice_feature": "housing",
+      "slice_value": "no",
+      "count": 3104,
+      "positive_rate": 0.1595,
+      "roc_auc": 0.8264,
+      "pr_auc": 0.5061,
+      "f1": 0.5364,
+      "precision": 0.4443,
+      "recall": 0.6768
+    },
+    {
+      "slice_feature": "housing",
+      "slice_value": "yes",
+      "count": 3676,
+      "positive_rate": 0.0811,
+      "roc_auc": 0.7425,
+      "pr_auc": 0.3149,
+      "f1": 0.3413,
+      "precision": 0.4788,
+      "recall": 0.2651
+    },
+    {
+      "slice_feature": "education",
+      "slice_value": "primary",
+      "count": 1011,
+      "positive_rate": 0.095,
+      "roc_auc": 0.7788,
+      "pr_auc": 0.3856,
+      "f1": 0.4343,
+      "precision": 0.4216,
+      "recall": 0.4479
+    },
+    {
+      "slice_feature": "education",
+      "slice_value": "secondary",
+      "count": 3507,
+      "positive_rate": 0.1021,
+      "roc_auc": 0.8006,
+      "pr_auc": 0.4273,
+      "f1": 0.4642,
+      "precision": 0.4419,
+      "recall": 0.4888
+    },
+    {
+      "slice_feature": "education",
+      "slice_value": "tertiary",
+      "count": 1983,
+      "positive_rate": 0.1538,
+      "roc_auc": 0.798,
+      "pr_auc": 0.4777,
+      "f1": 0.5126,
+      "precision": 0.4676,
+      "recall": 0.5672
+    },
+    {
+      "slice_feature": "education",
+      "slice_value": "unknown",
+      "count": 279,
+      "positive_rate": 0.1219,
+      "roc_auc": 0.8673,
+      "pr_auc": 0.4349,
+      "f1": 0.5412,
+      "precision": 0.451,
+      "recall": 0.6765
+    }
+  ],
+  "generated_figures": [
+    "C:\\Users\\richr\\.gemini\\antigravity\\scratch\\bank-marketing-propensity-ml\\reports\\figures\\model_comparison.png",
+    "C:\\Users\\richr\\.gemini\\antigravity\\scratch\\bank-marketing-propensity-ml\\reports\\figures\\roc_and_pr_curves.png",
+    "C:\\Users\\richr\\.gemini\\antigravity\\scratch\\bank-marketing-propensity-ml\\reports\\figures\\calibration_and_confusion_matrix.png",
+    "C:\\Users\\richr\\.gemini\\antigravity\\scratch\\bank-marketing-propensity-ml\\reports\\figures\\permutation_importance.png",
+    "C:\\Users\\richr\\.gemini\\antigravity\\scratch\\bank-marketing-propensity-ml\\reports\\figures\\slice_error_analysis.png"
+  ],
+  "sample_predictions": {
+    "csv": "C:\\Users\\richr\\.gemini\\antigravity\\scratch\\bank-marketing-propensity-ml\\outputs\\sample_predictions.csv",
+    "json": "C:\\Users\\richr\\.gemini\\antigravity\\scratch\\bank-marketing-propensity-ml\\outputs\\sample_predictions.json"
+  }
+}
