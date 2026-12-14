@@ -10,8 +10,9 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT / "src") not in sys.path:
     sys.path.insert(0, str(REPO_ROOT / "src"))
 
-from bank_propensity.config import ARTIFACTS_DIR, REPORTS_DIR, TrainingConfig
+from bank_propensity.config import ARTIFACTS_DIR, DATA_RAW_DIR, RAW_CSV_FILENAME, REPORTS_DIR, TrainingConfig
 from bank_propensity.data import (
+    download_bank_marketing,
     load_raw_dataframe,
     split_dataset,
     validate_and_prepare_dataset,
@@ -28,6 +29,9 @@ def main() -> None:
         if metrics_path.exists()
         else None
     )
+
+    if not (DATA_RAW_DIR / RAW_CSV_FILENAME).exists():
+        download_bank_marketing()
 
     raw_df = load_raw_dataframe()
     prepared_df, _ = validate_and_prepare_dataset(raw_df, TrainingConfig())

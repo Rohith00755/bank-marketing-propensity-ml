@@ -178,10 +178,14 @@ def test_fastapi_endpoints_with_temp_model(
     assert resp_batch.json()["count"] == 2
 
 
-def test_saved_evaluation_artifacts_if_present() -> None:
+def test_saved_evaluation_artifacts_present_and_valid() -> None:
     metrics_path = REPORTS_DIR / "metrics.json"
-    if not metrics_path.exists():
-        pytest.skip("Run `python scripts/train.py` to generate evaluation artifacts.")
+    assert metrics_path.exists(), "reports/metrics.json must be committed or generated."
+    assert (ARTIFACTS_DIR / "model.joblib").exists(), "artifacts/model.joblib must exist for out-of-the-box inference."
+    assert (ARTIFACTS_DIR / "model_metadata.json").exists()
+    assert (REPORTS_DIR / "MODEL_CARD.md").exists()
+    assert (OUTPUTS_DIR / "sample_predictions.csv").exists()
+    assert (OUTPUTS_DIR / "sample_predictions.json").exists()
 
     metrics = json.loads(metrics_path.read_text(encoding="utf-8"))
     champ = metrics["champion_model"]
@@ -190,15 +194,10 @@ def test_saved_evaluation_artifacts_if_present() -> None:
     assert metrics["models"][champ]["test_metrics"]["pr_auc"] > (
         metrics["dataset_audit"]["positive_rate"] * 2.0
     )
-    assert (REPORTS_DIR / "MODEL_CARD.md").exists()
-    assert (OUTPUTS_DIR / "sample_predictions.csv").exists()
-    assert (OUTPUTS_DIR / "sample_predictions.json").exists()
-    assert (ARTIFACTS_DIR / "model_metadata.json").exists()
 
 
-def test_live_fastapi_against_trained_artifacts_if_present() -> None:
-    if not (ARTIFACTS_DIR / "model.joblib").exists():
-        pytest.skip("Run `python scripts/train.py` to build model.joblib.")
+def test_live_fastapi_against_trained_artifacts() -> None:
+    assert (ARTIFACTS_DIR / "model.joblib").exists(), "artifacts/model.joblib must exist."
 
     api.get_predictor.cache_clear()
     client = TestClient(api.app)

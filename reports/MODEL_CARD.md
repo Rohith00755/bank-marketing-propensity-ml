@@ -45,6 +45,6 @@
 | 9 | `campaign` | 0.00756 | 0.00242 |
 | 10 | `previous` | 0.00517 | 0.00213 |
 
-## Limitations & Slice Observations
-- Campaign data originates from a single Portuguese retail bank (2008–2010 macroeconomic regime); re-calibration is required before deployment on new geographies or rate cycles.
-- Subpopulations with `poutcome=success` or `contact=unknown` exhibit markedly different base conversion rates (`positive_rate`), documented in `reports/metrics.json` and `reports/figures/slice_error_analysis.png`.
+## Limitations, External Validity & Production Readiness
+- **Historical Dataset Scope (Not Production-Ready As-Is)**: Campaign data originates from a single Portuguese retail bank during 2008–2010; temporal, macroeconomic, and customer-mix shift means the model must be validated, re-calibrated, and monitored on newer external target-domain data before production deployment.
+- **Slice Disparities**: Subpopulations with `poutcome=success` or `contact=unknown` exhibit markedly different base conversion rates (`positive_rate`), documented in `reports/metrics.json` and `reports/figures/slice_error_analysis.png`.

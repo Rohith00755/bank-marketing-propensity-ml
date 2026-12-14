@@ -21,9 +21,10 @@ data/raw/*
 data/processed/*
 !data/processed/.gitkeep
 
-# Local trained model binaries (rebuilt reproducibly via scripts/train.py)
-artifacts/*.joblib
+# Local temporary model checkpoints (keep the champion model.joblib tracked for zero-setup demo/API)
+artifacts/_tmp_*.joblib
 !artifacts/.gitkeep
+!artifacts/model.joblib
 
 # OS / IDE files
 .DS_Store

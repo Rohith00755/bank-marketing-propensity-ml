@@ -93,6 +93,8 @@ python -m venv .venv
 
 ### Reproduce Dataset Fetch, Training, & Verification
 
+> **Zero-Setup Inference vs. Full Reproduction:** Both `artifacts/model.joblib` (`188 KB`) and `artifacts/model_metadata.json` are tracked in the repository so `scripts/demo.py` and `scripts/predict.py` run immediately from a fresh clone. Raw data (`data/raw/bank-full.csv`) is intentionally excluded from git and is reproducibly fetched and SHA-256 verified by `scripts/download_data.py` (auto-fetched by `scripts/train.py` and `scripts/evaluate.py`). Every push to `main` also runs [`.github/workflows/ci.yml`](.github/workflows/ci.yml) on a fresh Ubuntu runner to verify out-of-the-box inference, `pytest`, and end-to-end training.
+
 ```powershell
 # 1. Download UCI dataset and verify SHA-256 checksum
 .\.venv\Scripts\python.exe scripts\download_data.py
@@ -122,10 +124,22 @@ python -m venv .venv
 
 ---
 
-## 7. Repository Structure
+## 7. Scope, Limitations & Production Readiness
+
+- **Historical Benchmark Only**: This model is trained on the public 2008–2010 UCI Portuguese retail bank campaign dataset (`bank-full.csv`). It has **not** been validated on contemporary or external bank populations and must undergo prospective evaluation, probability re-calibration, and drift monitoring before any production deployment.
+- **Pre-Call Assumptions**: Inference assumes all 15 pre-call schema attributes are available at scoring time and follows the same category vocabulary (`unknown` permitted for `job`, `education`, `contact`, `poutcome`).
+
+---
+
+## 8. Repository Structure
 
 ```text
 bank-marketing-propensity-ml/
+├── .github/workflows/
+│   └── ci.yml                       # Fresh-runner CI: out-of-the-box demo, pytest, full train
+├── artifacts/
+│   ├── model.joblib                 # Trained champion pipeline (~188 KB) for zero-setup inference
+│   └── model_metadata.json
 ├── outputs/
 │   ├── sample_predictions.csv       # Real held-out test predictions across tiers
 │   └── sample_predictions.json

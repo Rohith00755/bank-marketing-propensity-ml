@@ -1,0 +1,42 @@
+name: CI Verification
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  verify-ml-pipeline:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.10
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install -e . --no-deps
+
+      - name: Verify out-of-the-box demo and inference from committed artifact
+        run: |
+          python scripts/demo.py --mode cli
+          python scripts/predict.py --json '{"age":62,"job":"retired","marital":"married","education":"tertiary","default":"no","balance":4850,"housing":"no","loan":"no","contact":"cellular","day":14,"month":"oct","campaign":1,"pdays":92,"previous":2,"poutcome":"success"}'
+
+      - name: Run unit and integration test suite
+        run: pytest
+
+      - name: Reproduce dataset download, training, and evaluation from scratch
+        run: |
+          python scripts/download_data.py
+          python scripts/train.py
+          python scripts/evaluate.py
+          pytest
