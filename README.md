@@ -4,6 +4,14 @@ Reproducible end-to-end tabular machine learning repository for predicting pre-c
 
 ---
 
+![Bank marketing workflow. Pre-call features to Model selection to Held-out test](docs/workflow.svg)
+
+## What does 4.27× lift mean?
+
+Rank the held-out clients by predicted subscription probability. The highest-scoring tenth had **4.27 times** the overall test subscription rate. This measures how well the ranking concentrates subscribers.
+
+**Verification** — The [benchmark](#3-reproducible-benchmark-results) reports **0.4398 PR-AUC** for histogram gradient boosting. Compare the [individual predictions](#5-sample-held-out-predictions) with their actual labels to see where the model makes mistakes.
+
 ## 1. Problem Statement & Leakage Guard
 
 Retail outbound campaigns face an imbalanced conversion landscape (`11.70%` positive subscription rate across `45,195` deduplicated records). Reaching out indiscriminately wastes advisor bandwidth and causes customer fatigue.
